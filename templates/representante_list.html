@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Lista de Representantes</h2>
+
+<a href="{{ url_for('nuevo_representante') }}" class="btn btn-primary mb-3">
+    + Nuevo Representante
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th style="width:150px;">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for r in representantes %}
+    <tr>
+        <td>{{ r.id_representante }}</td>
+        <td>{{ r.nombres }}</td>
+        <td>{{ r.apellidos }}</td>
+        <td>{{ r.telefono }}</td>
+        <td>{{ r.email }}</td>
+
+        <td>
+            <a href="{{ url_for('editar_representante', id_representante=r.id_representante) }}"
+               class="btn btn-warning btn-sm">Editar</a>
+
+            <form action="{{ url_for('eliminar_representante', id_representante=r.id_representante) }}"
+                  method="POST" style="display:inline-block;">
+                <button class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Eliminar representante?')">
+                    Eliminar
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

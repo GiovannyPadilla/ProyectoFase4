@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">
+    {% if inscripcion %}Editar Inscripción{% else %}Nueva Inscripción{% endif %}
+</h2>
+
+<form method="POST" action="{{ form_action }}" class="card p-4">
+
+    <div class="mb-3">
+        <label>Catequizando:</label>
+        <select name="id_catequizando" class="form-select" required>
+            <option value="">Seleccione...</option>
+            {% for c in catequizandos %}
+            <option value="{{ c.id_catequizando }}"
+                    {% if inscripcion and inscripcion.CATEQUIZANDO_id_catequizando == c.id_catequizando %}
+                    selected
+                    {% endif %}>
+                {{ c.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Nivel de Catequesis:</label>
+        <select name="id_nivel" class="form-select" required>
+            <option value="">Seleccione...</option>
+            {% for n in niveles %}
+            <option value="{{ n.id_nivel }}"
+                    {% if inscripcion and inscripcion.NIVELCATEQUESIS_id_nivel == n.id_nivel %}
+                    selected
+                    {% endif %}>
+                {{ n.nombre_nivel }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Fecha Inscripción:</label>
+        <input type="text" name="fecha_inscripcion" class="form-control"
+               value="{{ inscripcion.fecha_inscripcion if inscripcion else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Monto Pago:</label>
+        <input type="number" step="0.01" name="monto_pago" class="form-control"
+               value="{{ inscripcion.monto_pago if inscripcion else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Estado Pago:</label>
+        <select name="estadoi_pago" class="form-select" required>
+            <option value="">Seleccione...</option>
+            <option value="Pagado"
+                    {% if inscripcion and inscripcion.estadoi_pago == 'Pagado' %} selected {% endif %}>
+            Pagado
+            </option>
+            <option value="Pendiente"
+                    {% if inscripcion and inscripcion.estadoi_pago == 'Pendiente' %} selected {% endif %}>
+            Pendiente
+            </option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Periodo:</label>
+        <input type="text" name="periodo" class="form-control"
+               value="{{ inscripcion.periodo if inscripcion else '' }}" required>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('listar_inscripciones') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

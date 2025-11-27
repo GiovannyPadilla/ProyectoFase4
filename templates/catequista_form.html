@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">
+    {% if catequista %}Editar Catequista{% else %}Nuevo Catequista{% endif %}
+</h2>
+
+<form method="POST" action="{{ form_action }}" class="card p-4">
+
+    <div class="mb-3">
+        <label>Nombres:</label>
+        <input type="text" name="nombres" class="form-control"
+               value="{{ catequista.nombres if catequista else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Apellidos:</label>
+        <input type="text" name="apellidos" class="form-control"
+               value="{{ catequista.apellidos if catequista else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Teléfono:</label>
+        <input type="text" name="telefono" class="form-control"
+               value="{{ catequista.telefono if catequista else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email:</label>
+        <input type="email" name="email" class="form-control"
+               value="{{ catequista.email if catequista else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Rol:</label>
+        <input type="text" name="rol" class="form-control"
+               value="{{ catequista.rol if catequista else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Parroquia:</label>
+        <select name="id_parroquia" class="form-select" required>
+            <option value="">Seleccione...</option>
+
+            {% for p in parroquias %}
+            <option value="{{ p.id_parroquia }}"
+                    {% if catequista and catequista.PARROQUIA_id_parroquia == p.id_parroquia %}selected{% endif %}>
+                {{ p.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('listar_catequistas') }}" class="btn btn-secondary">Cancelar</a>
+
+</form>
+
+{% endblock %}

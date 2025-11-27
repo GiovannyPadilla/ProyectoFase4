@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="p-4 bg-light rounded-3 mb-4">
+        <h1 class="display-5 fw-bold">Sistema de Catequesis</h1>
+        <p class="fs-5">
+            Bienvenido al sistema web del Proyecto Integrador.
+            Selecciona una de las opciones para gestionar los módulos.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <!-- CATEQUIZANDOS -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Catequizandos</h4>
+                    <p class="card-text">Registro, edición y administración de catequizandos.</p>
+                    <a href="{{ url_for('listar_catequizandos') }}" class="btn btn-primary">Ingresar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEQUISTAS -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Catequistas</h4>
+                    <p class="card-text">Gestión del personal catequista y su información.</p>
+                    <a href="{{ url_for('listar_catequistas') }}" class="btn btn-success">Ingresar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPRESENTANTES -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Representantes</h4>
+                    <p class="card-text">Administración de representantes legales.</p>
+                    <a href="{{ url_for('listar_representantes') }}" class="btn btn-warning">Ingresar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SACRAMENTOS -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Sacramentos</h4>
+                    <p class="card-text">Gestión de sacramentos y descripciones.</p>
+                    <a href="{{ url_for('listar_sacramentos') }}" class="btn btn-secondary">Ingresar</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- INSCRIPCIONES -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Inscripciones</h4>
+                    <p class="card-text">Registro de inscripciones usando el procedimiento almacenado.</p>
+                    <a href="{{ url_for('listar_inscripciones') }}" class="btn btn-danger">Ingresar</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

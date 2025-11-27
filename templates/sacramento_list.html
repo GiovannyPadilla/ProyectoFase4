@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Lista de Sacramentos</h2>
+
+<a href="{{ url_for('nuevo_sacramento') }}" class="btn btn-primary mb-3">
+    + Nuevo Sacramento
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Sacramento</th>
+        <th>Descripción</th>
+        <th style="width: 150px;">Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for s in sacramentos %}
+    <tr>
+        <td>{{ s.id_sacramento }}</td>
+        <td>{{ s.nombre_sacramento }}</td>
+        <td>{{ s.descripcion }}</td>
+        <td>
+            <a href="{{ url_for('editar_sacramento', id_sacramento=s.id_sacramento) }}"
+               class="btn btn-warning btn-sm">Editar</a>
+
+            <form action="{{ url_for('eliminar_sacramento', id_sacramento=s.id_sacramento) }}"
+                  method="POST" style="display:inline-block;">
+                <button onclick="return confirm('¿Eliminar este sacramento?')"
+                        class="btn btn-danger btn-sm">
+                    Eliminar
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">Inscripciones</h2>
+
+<a href="{{ url_for('nuevo_inscripcion') }}" class="btn btn-primary mb-3">
+    + Nueva Inscripción
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Monto</th>
+        <th>Estado</th>
+        <th>Periodo</th>
+        <th>Catequizando</th>
+        <th>Nivel</th>
+        <th style="width: 150px;">Acciones</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for i in inscripciones %}
+    <tr>
+        <td>{{ i.id_inscripcion }}</td>
+        <td>{{ i.fecha_inscripcion }}</td>
+        <td>{{ i.monto_pago }}</td>
+        <td>{{ i.estadoi_pago }}</td>
+        <td>{{ i.periodo }}</td>
+        <td>{{ i.catequizando }}</td>
+        <td>{{ i.nombre_nivel }}</td>
+
+        <td>
+            <a href="{{ url_for('editar_inscripcion', id_inscripcion=i.id_inscripcion) }}"
+               class="btn btn-warning btn-sm">Editar</a>
+
+            <form action="{{ url_for('eliminar_inscripcion', id_inscripcion=i.id_inscripcion) }}"
+                  method="POST" style="display:inline-block;">
+                <button onclick="return confirm('¿Eliminar inscripción?')"
+                        class="btn btn-danger btn-sm">
+                    Eliminar
+                </button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+
+</table>
+
+{% endblock %}

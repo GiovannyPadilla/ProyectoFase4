@@ -247,7 +247,7 @@ def listar_catequistas():
         SELECT c.id_catequista, c.nombres, c.apellidos, c.telefono, c.email, c.rol,
                p.nombre
         FROM CATEQUISTA c
-        JOIN PARROQUIA p ON c.PARROQUIA_id_parroquia = p.id_parroquia
+        JOIN PARROQUIA p ON c.id_parroquia = p.id_parroquia
     """)
     data = cur.fetchall()
     conn.close()
@@ -268,7 +268,7 @@ def crear_catequista():
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        INSERT INTO CATEQUISTA (nombres, apellidos, telefono, email, rol, PARROQUIA_id_parroquia)
+        INSERT INTO CATEQUISTA (nombres, apellidos, telefono, email, rol, id_parroquia)
         VALUES (?, ?, ?, ?, ?, ?)
     """, (
         request.form.get("nombres"),
@@ -289,7 +289,7 @@ def editar_catequista(id):
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        SELECT id_catequista, nombres, apellidos, telefono, email, rol, PARROQUIA_id_parroquia
+        SELECT id_catequista, nombres, apellidos, telefono, email, rol, id_parroquia
         FROM CATEQUISTA WHERE id_catequista=?
     """, (id,))
     data = cur.fetchone()
@@ -308,7 +308,7 @@ def actualizar_catequista(id):
     cur = conn.cursor()
     cur.execute("""
         UPDATE CATEQUISTA
-        SET nombres=?, apellidos=?, telefono=?, email=?, rol=?, PARROQUIA_id_parroquia=?
+        SET nombres=?, apellidos=?, telefono=?, email=?, rol=?, id_parroquia=?
         WHERE id_catequista=?
     """, (
         request.form.get("nombres"),

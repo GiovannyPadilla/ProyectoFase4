@@ -1,53 +1,55 @@
 {% extends "base.html" %}
+
 {% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Listado de Catequistas</h2>
 
-<h2 class="mb-3">Lista de Catequistas</h2>
+    <a class="btn btn-primary mb-3" href="{{ url_for('nuevo_catequista') }}">
+        Nuevo Catequista
+    </a>
 
-<a href="{{ url_for('nuevo_catequista') }}" class="btn btn-primary mb-3">
-    + Nuevo Catequista
-</a>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Parroquia</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for c in catequistas %}
+        <tr>
+            <td>{{ c.id_catequista }}</td>
+            <td>{{ c.nombres }}</td>
+            <td>{{ c.apellidos }}</td>
+            <td>{{ c.telefono }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.rol }}</td>
+            <td>{{ c.parroquia }}</td>
 
-<table class="table table-bordered table-striped">
-    <thead class="table-dark">
-    <tr>
-        <th>ID</th>
-        <th>Nombres</th>
-        <th>Apellidos</th>
-        <th>Teléfono</th>
-        <th>Email</th>
-        <th>Rol</th>
-        <th>Parroquia</th>
-        <th style="width: 160px;">Acciones</th>
-    </tr>
-    </thead>
+            <td>
+                <a href="{{ url_for('editar_catequista', id=c.id_catequista) }}"
+                   class="btn btn-warning btn-sm">
+                    Editar
+                </a>
 
-    <tbody>
-    {% for c in catequistas %}
-    <tr>
-        <td>{{ c.id_catequista }}</td>
-        <td>{{ c.nombres }}</td>
-        <td>{{ c.apellidos }}</td>
-        <td>{{ c.telefono }}</td>
-        <td>{{ c.email }}</td>
-        <td>{{ c.rol }}</td>
-        <td>{{ c.parroquia }}</td>
-
-        <td>
-            <a href="{{ url_for('editar_catequista', id_catequista=c.id_catequista) }}"
-               class="btn btn-warning btn-sm">Editar</a>
-
-            <form method="POST" action="{{ url_for('eliminar_catequista', id_catequista=c.id_catequista) }}"
-                  style="display:inline-block;">
-                <button onclick="return confirm('¿Eliminar catequista?')"
-                        class="btn btn-danger btn-sm">
-                    Eliminar
-                </button>
-            </form>
-        </td>
-    </tr>
-    {% endfor %}
-    </tbody>
-
-</table>
-
+                <form action="{{ url_for('eliminar_catequista', id=c.id_catequista) }}"
+                      method="POST"
+                      style="display:inline-block">
+                    <button class="btn btn-danger btn-sm"
+                            onclick="return confirm('¿Eliminar catequista?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}
